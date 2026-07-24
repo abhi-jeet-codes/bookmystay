@@ -33,8 +33,8 @@ A full-stack hotel room booking application with a responsive vanilla JavaScript
 ```json
 {
   "roomId": 1,
-  "guestName": "Aarav Sharma",
-  "guestEmail": "aarav@example.com",
+  "guestName": "Guest Name",
+  "guestEmail": "guest13@abc.com",
   "guestPhone": "+91 98765 43210",
   "checkIn": "2026-08-10",
   "checkOut": "2026-08-13",
