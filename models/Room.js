@@ -9,7 +9,11 @@ function toRoom(row) {
     maxGuests: row.max_guests,
     pricePerNight: Number(row.price_per_night),
     imageUrl: row.image_url,
-    amenities: JSON.parse(row.amenities || '[]'),
+  amenities: Array.isArray(row.amenities)
+  ? row.amenities
+  : row.amenities
+    ? String(row.amenities).split(',').map(item => item.trim()).filter(Boolean)
+    : [],
     hotel: {
       id: row.hotel_id,
       name: row.hotel_name,
