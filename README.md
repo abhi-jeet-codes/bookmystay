@@ -1,45 +1,90 @@
-# BookMyStay
+## BookMyStay – Hotel Room Booking Web App
 
-A full-stack hotel room booking application with a responsive vanilla JavaScript frontend and Node.js/Express/MySQL backend.
+A full-stack hotel room booking web application that allows users to search for available rooms, make reservations, and cancel bookings.
 
-## Features
+## 🌐 Live Demo
 
-- Search rooms by destination, dates, and guest count
-- Availability query that excludes date-overlapping confirmed bookings
-- Booking confirmation with transactional concurrency checks
-- Booking cancellation endpoint
-- MVC project structure and relational MySQL schema with demo hotel data
-- Responsive homepage, results area, and booking dialog
+https://bookmystay-c28f.onrender.com/
 
-## Run locally
+📌 Features
 
-1. Create a MySQL database and tables by running `database/schema.sql`.
-2. Copy `.env.example` to `.env`, then set your MySQL credentials.
-3. Install packages: `npm install`
-4. Start the app: `npm start`
-5. Visit `http://localhost:3000`.
+- Search available hotel rooms
+- Check room availability by date
+- Book hotel rooms
+- Prevent double booking using date-overlap validation
+- Cancel existing bookings
+- RESTful API architecture
+- Responsive frontend design
+- MySQL database integration
+- MVC architecture
 
-## API
+## 🛠️ Technologies Used
 
-| Method | Route | Purpose |
-| --- | --- | --- |
-| GET | `/api/rooms?location=Goa&checkIn=2026-08-10&checkOut=2026-08-13&guests=2` | Find rooms, optionally filtering unavailable stays |
-| GET | `/api/rooms/:id` | Get one room |
-| POST | `/api/bookings` | Create a confirmed booking |
-| DELETE | `/api/bookings/:reference` | Cancel a confirmed booking |
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Express.js
+- MySQL
+- REST APIs
+- MVC Architecture
 
-### Booking payload
+## 🏗️ Project Architecture
 
-```json
-{
-  "roomId": 1,
-  "guestName": "Guest Name",
-  "guestEmail": "guest13@abc.com",
-  "guestPhone": "+91 98765 43210",
-  "checkIn": "2026-08-10",
-  "checkOut": "2026-08-13",
-  "guests": 2
-}
-```
+The application follows the MVC architecture:
 
-The server uses the standard overlap rule `existing.check_in < requested.check_out AND existing.check_out > requested.check_in`. It evaluates that query inside a database transaction and locks matching booking rows before inserting, preventing competing confirmed bookings for a room and date range.
+- Models – Database interaction
+- Views – Frontend interface
+- Controllers – Business logic
+- Routes – REST API endpoints
+
+## 🗄️ Database
+
+The application uses MySQL to store:
+
+- Hotels
+- Rooms
+- Bookings
+
+The booking system uses date-overlap validation to prevent two users from booking the same room for overlapping dates.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- MySQL
+
+### Installation
+
+Clone the repository:
+
+git clone https://github.com/abhi-jeet-codes/bookmystay.git
+
+Navigate to the project:
+
+cd bookmystay
+
+Install dependencies:
+
+npm install
+
+Create a `.env` file and configure your database credentials.
+
+Start the application:
+
+npm start
+
+Open:
+
+http://localhost:3000
+
+## 🔗 Project Links
+
+- Live Demo: https://bookmystay-c28f.onrender.com/
+- GitHub Repository: https://github.com/abhi-jeet-codes/bookmystay
+
+## 👨‍💻 Author
+
+Abhijeet
